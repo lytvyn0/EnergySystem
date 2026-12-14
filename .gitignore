@@ -1,0 +1,32 @@
+
+# Dependencies
+node_modules/
+
+# Build files
+dist/
+build/
+*.tsbuildinfo
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# IDE
+.vscode/
+.idea/
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Supabase temporary files
+supabase/.temp/
+supabase/.branches/
+
+# Test coverage
+coverage/

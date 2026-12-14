@@ -1,0 +1,338 @@
+
+/* DATE SELECTOR */
+
+.ot-date-panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 22px;
+}
+
+.ot-date-title {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: #34d399;
+}
+
+.ot-date-title > div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.ot-date-title strong {
+    color: #f1f5f9;
+    font-size: 15px;
+}
+
+.ot-date-title span {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.ot-date-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.ot-date-controls input {
+    min-height: 42px;
+    padding: 0 15px;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    background: #101927;
+    color: #f1f5f9;
+    font-family: inherit;
+    color-scheme: dark;
+    outline: none;
+}
+
+.ot-date-controls input:focus {
+    border-color: #34d399;
+}
+
+/* STATISTICS */
+
+.ot-statistics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.ot-red-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: rgba(239, 68, 68, 0.1);
+    color: #f87171;
+}
+
+/* TIMELINE */
+
+.ot-timeline-panel {
+    padding: 25px;
+}
+
+.ot-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 28px;
+}
+
+.ot-section-header h2 {
+    margin: 0 0 8px;
+    color: #f1f5f9;
+    font-size: 18px;
+}
+
+.ot-section-header p {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.ot-timeline {
+    position: relative;
+    height: 65px;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #059669;
+}
+
+.ot-timeline-outage {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    background: #dc4444;
+}
+
+.ot-timeline-divider {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: rgba(11, 17, 32, 0.5);
+    pointer-events: none;
+}
+
+.ot-timeline-labels {
+    position: relative;
+    height: 22px;
+    margin-top: 12px;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.ot-timeline-labels span {
+    position: absolute;
+    white-space: nowrap;
+}
+
+.ot-legend {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 25px;
+}
+
+.ot-legend span {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.ot-legend i {
+    display: block;
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+}
+
+.ot-legend-green {
+    background: #059669;
+}
+
+.ot-legend-red {
+    background: #dc4444;
+}
+
+/* TABLE */
+
+.ot-list {
+    padding: 25px;
+}
+
+.ot-table-wrapper {
+    overflow-x: auto;
+}
+
+.ot-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.ot-table th {
+    padding: 15px 12px;
+    background: #192435;
+    color: #94a3b8;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.ot-table td {
+    padding: 17px 12px;
+    border-bottom: 1px solid #263449;
+    color: #e2e8f0;
+    font-size: 13px;
+}
+
+.ot-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.ot-table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.015);
+}
+
+.ot-outage-name {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    white-space: nowrap;
+}
+
+.ot-outage-name .ot-red-icon {
+    width: 38px;
+    height: 38px;
+}
+
+.ot-duration {
+    display: inline-block;
+    padding: 7px 11px;
+    border-radius: 6px;
+    background: rgba(239, 68, 68, 0.08);
+    color: #f87171;
+    white-space: nowrap;
+}
+
+.ot-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+.ot-empty h3 {
+    color: #f1f5f9;
+    font-size: 17px;
+    margin: 20px 0 8px;
+}
+
+.ot-empty p {
+    color: #94a3b8;
+    font-size: 13px;
+    margin: 0 0 22px;
+}
+
+/* FORM */
+
+.ot-textarea {
+    width: 100%;
+    padding: 13px;
+    background: #101927;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    color: #f1f5f9;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    resize: vertical;
+    box-sizing: border-box;
+}
+
+.ot-textarea:focus {
+    border-color: #34d399;
+}
+
+.ot-textarea::placeholder {
+    color: #64748b;
+}
+
+.hh-form-group input[type="datetime-local"] {
+    color-scheme: dark;
+}
+
+.ot-form-preview {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px;
+    border: 1px solid rgba(239, 68, 68, 0.2);
+    border-radius: 9px;
+    background: rgba(239, 68, 68, 0.06);
+    color: #f87171;
+}
+
+.ot-form-preview > div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.ot-form-preview span {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.ot-form-preview strong {
+    font-size: 24px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1200px) {
+    .ot-statistics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .ot-statistics {
+        grid-template-columns: 1fr;
+    }
+
+    .ot-date-panel,
+    .ot-timeline-panel,
+    .ot-list {
+        padding: 16px;
+    }
+
+    .ot-timeline {
+        height: 48px;
+    }
+
+    .ot-timeline-labels {
+        font-size: 10px;
+    }
+
+    .ot-legend {
+        gap: 15px;
+    }
+}

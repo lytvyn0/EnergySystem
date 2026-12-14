@@ -1,0 +1,252 @@
+
+/* STATISTICS */
+
+.tf-statistics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* TARIFF CARDS */
+
+.tf-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 20px;
+}
+
+.tf-card {
+    padding: 24px;
+    transition: border-color 0.2s;
+}
+
+.tf-card.tf-active {
+    border-color: rgba(52, 211, 153, 0.65);
+}
+
+.tf-card-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 24px;
+}
+
+.tf-card-header h3 {
+    margin: 0 0 7px;
+    color: #f1f5f9;
+    font-size: 17px;
+}
+
+.tf-card-header span {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.tf-rates {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.tf-rates > div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 18px;
+    border-radius: 9px;
+}
+
+.tf-day {
+    background: rgba(234, 179, 8, 0.07);
+    border: 1px solid rgba(234, 179, 8, 0.18);
+    color: #fbbf24;
+}
+
+.tf-night {
+    background: rgba(59, 130, 246, 0.07);
+    border: 1px solid rgba(59, 130, 246, 0.18);
+    color: #60a5fa;
+}
+
+.tf-rates span {
+    font-size: 13px;
+}
+
+.tf-rates strong {
+    font-size: 27px;
+    font-weight: 700;
+}
+
+.tf-rates small {
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+.tf-period {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #94a3b8;
+    font-size: 12px;
+    padding: 20px 0;
+}
+
+.tf-card-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding-top: 17px;
+    border-top: 1px solid #29374a;
+}
+
+.tf-card-actions > button:first-child {
+    flex: 1;
+    min-width: 0;
+}
+
+.tf-selected {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    border-radius: 8px;
+    border: 1px solid rgba(52, 211, 153, 0.25);
+    background: rgba(52, 211, 153, 0.07);
+    color: #34d399;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* CALCULATOR */
+
+.tf-calculator {
+    padding: 24px;
+}
+
+.tf-calculator-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.tf-calculator-header h2 {
+    margin: 0 0 8px;
+    color: #f1f5f9;
+    font-size: 18px;
+}
+
+.tf-calculator-header p {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.tf-consumption {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.tf-results {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.tf-results > div {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px;
+    background: #101927;
+    border: 1px solid #29374a;
+    border-radius: 9px;
+}
+
+.tf-results span {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.tf-results strong {
+    color: #34d399;
+    font-size: 24px;
+}
+
+.tf-note {
+    margin: 18px 0 0;
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* TARIFF TYPE */
+
+.tf-type-selector {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.tf-type-selector button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 48px;
+    padding: 10px;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    background: #101927;
+    color: #94a3b8;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.tf-type-selector button:hover {
+    border-color: #34d399;
+}
+
+.tf-type-selector button.tf-type-active {
+    color: #34d399;
+    border-color: #34d399;
+    background: rgba(52, 211, 153, 0.08);
+}
+
+.tf-type-selector button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+    .tf-statistics,
+    .tf-results {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .tf-statistics,
+    .tf-results,
+    .tf-consumption,
+    .tf-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .tf-card,
+    .tf-calculator {
+        padding: 16px;
+    }
+
+    .tf-results strong {
+        font-size: 21px;
+    }
+}

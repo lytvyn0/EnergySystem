@@ -1,0 +1,558 @@
+
+/* ================= SUMMARY ================= */
+
+.hh-summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.hh-summary-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.hh-summary-card > .es-icon-box {
+    width: 56px;
+    height: 56px;
+}
+
+.hh-summary-card > div:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+.hh-summary-card span {
+    color: var(--es-muted);
+    font-size: 13px;
+}
+
+.hh-summary-card strong {
+    color: var(--es-text);
+    font-size: 24px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+/* ================= SEARCH ================= */
+
+.hh-search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 0 15px;
+    border: 1px solid var(--es-border);
+    border-radius: 9px;
+    background: var(--es-panel);
+    color: var(--es-muted);
+}
+
+.hh-search:focus-within {
+    border-color: #34d399;
+}
+
+.hh-search input {
+    width: 100%;
+    height: 46px;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--es-text);
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.hh-search input::placeholder {
+    color: #64748b;
+}
+
+/* ================= HOUSEHOLD GRID ================= */
+
+.hh-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.hh-card {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    transition: border-color 0.2s;
+}
+
+.hh-card:hover {
+    border-color: #40536b;
+}
+
+.hh-card.hh-card-active {
+    border-color: rgba(52, 211, 153, 0.65);
+    box-shadow:
+        0 0 0 1px rgba(52, 211, 153, 0.06);
+}
+
+.hh-card-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.hh-card-top .es-icon-box {
+    width: 50px;
+    height: 50px;
+}
+
+.hh-card-title {
+    flex: 1;
+    min-width: 0;
+}
+
+.hh-card-title h3 {
+    margin: 0;
+    color: var(--es-text);
+    font-size: 17px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.hh-active-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #34d399;
+    font-size: 11px;
+    margin-top: 7px;
+}
+
+.hh-active-label > span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #34d399;
+}
+
+.hh-card-details {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    flex: 1;
+}
+
+.hh-card-details > div {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: var(--es-muted);
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.hh-card-details svg {
+    color: #64748b;
+    flex-shrink: 0;
+}
+
+.hh-card-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    border-top: 1px solid var(--es-border);
+    padding-top: 17px;
+}
+
+.hh-card-actions > button:first-child {
+    flex: 1;
+}
+
+.hh-select-active {
+    min-height: 42px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: rgba(52, 211, 153, 0.09);
+    border: 1px solid rgba(52, 211, 153, 0.2);
+    color: #34d399;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.hh-icon-button {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 0;
+    border: 1px solid var(--es-border);
+    border-radius: 8px;
+    background: #1c293c;
+    color: #cbd5e1;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.hh-icon-button:hover {
+    background: #29394e;
+    color: white;
+}
+
+.hh-delete-button {
+    color: #f87171;
+    background: rgba(239, 68, 68, 0.07);
+    border-color: rgba(239, 68, 68, 0.18);
+}
+
+.hh-delete-button:hover {
+    color: #fca5a5;
+    background: rgba(239, 68, 68, 0.17);
+}
+
+/* ================= EMPTY AND LOADING ================= */
+
+.hh-empty,
+.hh-loading {
+    min-height: 340px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 35px;
+}
+
+.hh-empty h2 {
+    margin: 0 0 12px;
+    color: var(--es-text);
+    font-size: 21px;
+}
+
+.hh-empty p {
+    max-width: 430px;
+    margin: 0 0 24px;
+    color: var(--es-muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.hh-loading {
+    color: #34d399;
+}
+
+.hh-loading p {
+    margin-top: 20px;
+    color: var(--es-muted);
+    font-size: 14px;
+}
+
+.hh-spinner {
+    animation: hh-spin 0.8s linear infinite;
+}
+
+@keyframes hh-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ================= MESSAGES ================= */
+
+.hh-message {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.hh-message > svg {
+    flex-shrink: 0;
+}
+
+.hh-success {
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.25);
+    color: #6ee7b7;
+}
+
+.hh-error {
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.25);
+    color: #fca5a5;
+}
+
+.hh-message-close,
+.hh-retry {
+    margin-left: auto;
+    padding: 5px;
+    background: transparent;
+    border: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+.hh-message-close {
+    display: flex;
+}
+
+.hh-retry {
+    text-decoration: underline;
+}
+
+/* ================= MODAL ================= */
+
+.hh-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(3, 7, 18, 0.78);
+    backdrop-filter: blur(5px);
+}
+
+.hh-modal {
+    width: 100%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 28px;
+    border: 1px solid #334155;
+    border-radius: 15px;
+    background: #131e2e;
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.45);
+    animation: hh-modal-in 0.2s ease-out;
+}
+
+@keyframes hh-modal-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.hh-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.hh-close-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: #94a3b8;
+    cursor: pointer;
+}
+
+.hh-close-button:hover {
+    color: #f1f5f9;
+    background: #243247;
+}
+
+.hh-modal h2 {
+    margin: 0 0 12px;
+    color: #f1f5f9;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.hh-modal-description {
+    margin: 0 0 24px;
+    color: #94a3b8;
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.hh-modal-description strong {
+    color: #e2e8f0;
+}
+
+.hh-modal .hh-message {
+    margin-bottom: 20px;
+}
+
+/* ================= FORM ================= */
+
+.hh-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.hh-form-group label {
+    color: #e2e8f0;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.hh-form-group input {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    background: #0f1827;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    outline: none;
+    color: #f1f5f9;
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color 0.2s;
+}
+
+.hh-form-group input:focus {
+    border-color: #34d399;
+    box-shadow:
+        0 0 0 3px rgba(52, 211, 153, 0.08);
+}
+
+.hh-form-group input::placeholder {
+    color: #64748b;
+}
+
+.hh-input-hint {
+    color: #64748b;
+    font-size: 11px;
+}
+
+.hh-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    padding-top: 20px;
+    margin-top: 10px;
+    border-top: 1px solid var(--es-border);
+}
+
+.hh-cancel-button,
+.hh-danger-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.hh-cancel-button {
+    background: #1c293c;
+    border: 1px solid #334155;
+    color: #cbd5e1;
+}
+
+.hh-cancel-button:hover {
+    background: #29394e;
+}
+
+.hh-danger-button {
+    background: #dc2626;
+    border: 1px solid #dc2626;
+    color: white;
+}
+
+.hh-danger-button:hover {
+    background: #b91c1c;
+}
+
+.hh-modal button:disabled,
+.es-page-heading button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.hh-danger-icon {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: rgba(239, 68, 68, 0.1);
+    color: #f87171;
+}
+
+.hh-delete-warning {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    border: 1px solid rgba(245, 158, 11, 0.2);
+    background: rgba(245, 158, 11, 0.07);
+    color: #fbbf24;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.hh-delete-warning svg {
+    flex-shrink: 0;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 700px) {
+    .hh-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .hh-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hh-modal {
+        padding: 22px;
+    }
+
+    .hh-modal h2 {
+        font-size: 20px;
+    }
+
+    .hh-summary-card strong {
+        font-size: 21px;
+    }
+}
+
+@media (max-width: 400px) {
+    .hh-modal-actions {
+        flex-direction: column;
+    }
+
+    .hh-modal-actions button {
+        width: 100%;
+    }
+
+    .hh-modal-overlay {
+        padding: 12px;
+    }
+}
