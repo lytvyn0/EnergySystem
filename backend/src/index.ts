@@ -15,7 +15,21 @@ import { householdRoutes } from "./routes/householdRoutes";
 const app = express();
 const PORT = Number(process.env.PORT) || 3001;
 
-app.use(cors());
+const allowedOrigins = [
+    "http://localhost:5173",
+    process.env.FRONTEND_URL
+].filter(Boolean);
+
+app.use(cors({
+    origin: (origin, callback) => {
+        if (!origin || allowedOrigins.includes(origin)) {
+            callback(null, true);
+        } else {
+            callback(new Error("Origin not allowed by CORS"));
+        }
+    },
+    credentials: true
+}));
 app.use(express.json());
 
 // Підключення маршрутів API
@@ -75,5 +89,5 @@ app.listen(PORT, () => {
     console.log("Backup systems API: enabled");
     console.log("Solar panels API: enabled");
     console.log("Tariffs API: enabled");
-    console.log("Outages API: enabled");
+    
 });

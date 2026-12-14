@@ -151,7 +151,7 @@ router.post("/register", registerLimiter, async (req, res) => {
                 password,
                 options: {
                     emailRedirectTo:
-                        "http://localhost:5173/login",
+    `${process.env.FRONTEND_URL || "http://localhost:5173"}/login`,
                     data: {
                         full_name: fullName.trim(),
                         username: normalizedUsername
